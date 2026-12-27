@@ -1,10 +1,11 @@
-// ame-shell(https://github.com/TatsuyaM2667/ame-shell)の src/cmd/amaterasu.zig から生成。直すときは ame-shell の方を直す
+// SeoritsuOS(https://github.com/TatsuyaM2667/SeoritsuOS)の src/cmd/amaterasu.zig から生成。直すときは SeoritsuOS の方を直す
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const lib = b.createModule(.{ .root_source_file = b.path("src/lib/lib.zig") });
+    // ほかの Zig のプロジェクトからは b.dependency("amaterasu", …).module("amaterasu") で読める
+    const lib = b.addModule("amaterasu", .{ .root_source_file = b.path("src/lib/lib.zig") });
 
     const exe = b.addExecutable(.{ .name = "amaterasu", .root_source_file = b.path("src/main.zig"), .target = target, .optimize = optimize });
     exe.root_module.addImport("ame_lib", lib);
